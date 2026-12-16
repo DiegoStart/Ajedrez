@@ -37,7 +37,7 @@ public class Excepciones {
     public static String leerNombre(String mensaje) {
         while (true) {
             String nombre = leerString(mensaje).trim();
-            if (!nombre.matches("[a-zA-ZñÑáéíóúÁÉÍÓÚ\\s]+") || nombre.replaceAll("\\s+", "").length() < 3) {
+            if (!nombre.matches("[a-zA-ZñÑáéíóúÁÉÍÓÚ0-9_ ]+") || nombre.replaceAll("\\s+", "").length() < 3 || nombre.length() > 50) {
                 continue;
             }
 

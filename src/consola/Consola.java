@@ -174,8 +174,8 @@ public class Consola {
         mensaje(rojo + "└────────────────────────────────────────────────────────────┘" + RESET);
     }
     
-    public void menuPrincipal(Usuario usuario) {
-        String nombre = usuario != null ? usuario.getNombreUsuario() : "INVITADO";
+    public void menuPrincipal(Jugador jugador) {
+        String nombre = jugador != null ? jugador.getNombreJugador() : "INVITADO";
 
         mensaje(rojo + "┌─" + amarillo + " MENÚ PRINCIPAL " + rojo + "─".repeat(28 - nombre.length()) + blanco + " BIENVENIDO: " + amarillo + nombre + rojo + " ─┐");                                              
         mensaje(rojo + "│  " + blanco + "[ 1 ]  NUEVA PARTIDA                                      " + rojo + "│");
@@ -184,8 +184,18 @@ public class Consola {
         mensaje(rojo + "│  " + blanco + "[ 4 ]  RECREAR PARTIDA                                    " + rojo + "│");
         mensaje(rojo + "│  " + blanco + "[ 5 ]  EXPORTAR PGN                                       " + rojo + "│");
         mensaje(rojo + "│  " + blanco + "[ 6 ]  ESTADÍSTICAS                                       " + rojo + "│");
+        mensaje(rojo + "│  " + blanco + "[ 7 ]  PERFIL DE JUGADOR                                  " + rojo + "│");
         mensaje(rojo + "│                                                            │");
         mensaje(rojo + "│  " + blanco + "[ 0 ]  CERRAR SESIÓN                                      " + rojo + "│");
+        mensaje(rojo + "└────────────────────────────────────────────────────────────┘" + RESET);
+    }
+
+    public void menuPerfil() {
+        mensaje(rojo + "┌─" + amarillo + " PERFIL DE JUGADOR " + rojo + "────────────────────────────────────────┐");                                              
+        mensaje(rojo + "│  " + blanco + "[ 1 ]  CONSULTAR PERFIL                                   " + rojo + "│");
+        mensaje(rojo + "│  " + blanco + "[ 2 ]  CAMBIAR NOMBRE                                     " + rojo + "│");
+        mensaje(rojo + "│                                                            │");
+        mensaje(rojo + "│  " + blanco + "[ 0 ]  REGRESAR                                           " + rojo + "│");
         mensaje(rojo + "└────────────────────────────────────────────────────────────┘" + RESET);
     }
 
@@ -501,6 +511,12 @@ public class Consola {
             mensaje(rojo + "│ " + amarillo + "%-80s " + rojo + "│", informacion);
         }
         mensaje(rojo + "└──────────────────────────────────────────────────────────────────────────────────┘" + RESET);
+    }
+
+    public void mostrarPerfil(Jugador jugador) {
+        mensaje(rojo + "Nombre: " + blanco + "" + jugador.getNombreJugador());
+        mensaje(rojo + "Elo: " + blanco + "" + jugador.getElo());
+        mensaje(rojo + "Nombre Usuario: " + blanco + "" + jugador.getUsuario().getNombreUsuario());
     }
 
     // Movimiento

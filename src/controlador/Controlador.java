@@ -150,7 +150,7 @@ public class Controlador {
         return instantaneaDao.eliminarPorPartida(idPartida);
     }
     //Metodos unicos de JugadorDao
-    public List<Jugador> buscarPorUsuarioJugador(int idUsuario) {
+    public Jugador buscarPorUsuarioJugador(int idUsuario) {
         return jugadorDao.buscarPorUsuario(idUsuario);
     }
 
@@ -160,6 +160,10 @@ public class Controlador {
 
     public boolean actualizarEstadisticas(Jugador jugador) {
         return jugadorDao.actualizarEstadisticas(jugador);
+    }
+
+    public boolean actualizarNombre(Jugador jugador) {
+        return jugadorDao.actualizarNombre(jugador);
     }
     //Metodos unicos de MovimientoDao
     public List<Movimiento> buscarPorPartidaMovimiento(int idPartida) {

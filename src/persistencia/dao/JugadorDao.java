@@ -83,8 +83,9 @@ public class JugadorDao {
             while (rs.next()) {
                 Jugador jugador = new Jugador();
                 jugador.setIdJugador(rs.getInt("id_jugador"));
+                int idUsuarioCol = rs.getInt("id_usuario");
                 if (!rs.wasNull()) {
-                    jugador.setUsuario(usuarioDao.buscar(rs.getInt("id_usuario"))); 
+                    jugador.setUsuario(usuarioDao.buscar(idUsuarioCol));
                 }
                 jugador.setNombreJugador(rs.getString("nombre_jugador"));
                 jugador.setTipo(rs.getString("tipo"));
@@ -94,7 +95,7 @@ public class JugadorDao {
                 jugador.setTablas(rs.getInt("tablas"));
                 jugador.setRendiciones(rs.getInt("rendiciones"));
                 jugador.setAbandonos(rs.getInt("abandonos"));
-                jugador.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime()); 
+                jugador.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
                 jugadores.add(jugador);
             }
         } catch (SQLException e) {
@@ -139,8 +140,9 @@ public class JugadorDao {
             if (rs.next()) {
                 Jugador jugador = new Jugador();
                 jugador.setIdJugador(rs.getInt("id_jugador"));
+                int idUsuarioCol = rs.getInt("id_usuario");
                 if (!rs.wasNull()) {
-                    jugador.setUsuario(usuarioDao.buscar(rs.getInt("id_usuario"))); 
+                    jugador.setUsuario(usuarioDao.buscar(idUsuarioCol));
                 }
                 jugador.setNombreJugador(rs.getString("nombre_jugador"));
                 jugador.setTipo(rs.getString("tipo"));
@@ -150,7 +152,7 @@ public class JugadorDao {
                 jugador.setTablas(rs.getInt("tablas"));
                 jugador.setRendiciones(rs.getInt("rendiciones"));
                 jugador.setAbandonos(rs.getInt("abandonos"));
-                jugador.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime()); 
+                jugador.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
                 return jugador;
             }
         } catch (SQLException e) {
@@ -159,22 +161,22 @@ public class JugadorDao {
         return null;
     }
 
-    public List<Jugador> buscarPorUsuario(int idUsuario) {
-        List<Jugador> jugadores = new ArrayList<>();
+    public Jugador buscarPorUsuario(int idUsuario) {
         sql = "SELECT id_jugador, id_usuario, nombre_jugador, tipo, elo, victorias, derrotas, tablas, rendiciones, abandonos, fecha_creacion FROM ajedrez.jugador WHERE id_usuario = ? ORDER BY fecha_creacion";
         Connection conn = conexion.establecerConexion();
         if (conn == null) {
-            return jugadores;
+            return null;
         }
 
         try (conn; PreparedStatement pstmt = conn.prepareStatement(sql)) {
             pstmt.setInt(1, idUsuario);
             ResultSet rs = pstmt.executeQuery();
-            while (rs.next()) {
+            if (rs.next()) {
                 Jugador jugador = new Jugador();
                 jugador.setIdJugador(rs.getInt("id_jugador"));
+                int idUsuarioCol = rs.getInt("id_usuario");
                 if (!rs.wasNull()) {
-                    jugador.setUsuario(usuarioDao.buscar(rs.getInt("id_usuario"))); 
+                    jugador.setUsuario(usuarioDao.buscar(idUsuarioCol));
                 }
                 jugador.setNombreJugador(rs.getString("nombre_jugador"));
                 jugador.setTipo(rs.getString("tipo"));
@@ -184,13 +186,13 @@ public class JugadorDao {
                 jugador.setTablas(rs.getInt("tablas"));
                 jugador.setRendiciones(rs.getInt("rendiciones"));
                 jugador.setAbandonos(rs.getInt("abandonos"));
-                jugador.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime()); 
-                jugadores.add(jugador);
+                jugador.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+                return jugador;
             }
         } catch (SQLException e) {
-            return jugadores;
+            return null;
         }
-        return jugadores;
+        return null;
     }
 
     public boolean actualizarElo(int idJugador, int elo) {
@@ -224,6 +226,22 @@ public class JugadorDao {
             pstmt.setInt(5, jugador.getRendiciones());
             pstmt.setInt(6, jugador.getAbandonos());
             pstmt.setInt(7, jugador.getIdJugador());
+            return pstmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            return false;
+        }
+    }
+
+    public boolean actualizarNombre(Jugador jugador) {
+        sql = "UPDATE ajedrez.jugador SET nombre_jugador = ? WHERE id_jugador = ?";
+        Connection conn = conexion.establecerConexion();
+        if (conn == null) {
+            return false;
+        }
+
+        try (conn; PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, jugador.getNombreJugador());
+            pstmt.setInt(2, jugador.getIdJugador());
             return pstmt.executeUpdate() > 0;
         } catch (SQLException e) {
             return false;

@@ -1,5 +1,6 @@
 package app;
 
+import java.time.LocalDateTime;
 import java.util.List;
 
 import consola.*;
@@ -69,6 +70,17 @@ public class AjedrezAlpha {
         }
     }
 
+    private static void registrarJugador(Controlador controlador, Consola consola, Usuario usuario) {
+        Jugador jugador = new Jugador();
+        System.out.println("Ingresa los datos del usuario");
+        jugador.setNombreJugador(Excepciones.leerNombre("Ingresa el nombre:"));
+        jugador.setUsuario(usuario);
+        jugador.setFechaCreacion(LocalDateTime.now());
+        if (!controlador.registrarJugador(jugador)) {
+            consola.errorCaja("No se pudo registrar el perfil del jugador.");
+        }
+    }
+
     private static Usuario iniciarSesion(Controlador controlador, Consola consola) {
         consola.bannerIniciarSesion();
         String nombre = Excepciones.leerString(">> Usuario : ").trim();
@@ -107,13 +119,22 @@ public class AjedrezAlpha {
     //Menus del sistema
     public static void menuPrincipal(Controlador controlador, Consola consola) {
         Usuario usuario = iniciarSesion(controlador, consola);
-        while (usuario != null) {
-            consola.menuPrincipal(usuario);
-            int opcion = Excepciones.leerNumero("Elige una opción", 0, 6);
+        if (usuario == null) {
+            return;
+        }
+        Jugador jugador = controlador.buscarPorUsuarioJugador(usuario.getIdUsuario());
+        if (jugador == null) {
+            registrarJugador(controlador, consola, usuario);
+            jugador = controlador.buscarPorUsuarioJugador(usuario.getIdUsuario());
+        }
+
+        while (jugador != null) {
+            consola.menuPrincipal(jugador);
+            int opcion = Excepciones.leerNumero("Elige una opción", 0, 7);
             switch (opcion) {
                 case 0:
                     cerrarSesion(controlador, consola, usuario);
-                    return ;
+                    return;
                 case 1:
                     iniciarNuevaPartida(controlador, consola, usuario);
                     break;
@@ -131,6 +152,41 @@ public class AjedrezAlpha {
                     break;
                 case 6:
                     mostrarEstadisticas(controlador, consola);
+                    break;
+                case 7:
+                    gestionarPerfil(controlador, consola, jugador);
+                    jugador = controlador.buscarPorUsuarioJugador(usuario.getIdUsuario());
+                    break;
+            }
+        }
+        if (jugador == null) {
+            consola.errorCaja("No se pudo recuperar el perfil del jugador.");
+        }
+    }
+
+    public static void gestionarPerfil(Controlador controlador, Consola consola, Jugador jugador) {
+        while (jugador != null) {
+            consola.menuPerfil();
+            int opcion = Excepciones.leerNumero("Elige una opción", 0, 2);
+
+            switch (opcion) {
+                case 0:
+                    return;
+                case 1:
+                    consola.mostrarPerfil(jugador);
+                    break;
+                case 2:
+                    System.out.println("Tu nombre actual es " + jugador.getNombreJugador());
+                    String nombre = Excepciones.leerNombre("¿Cuál es tu nuevo nombre? ");
+                    String nombreAnterior = jugador.getNombreJugador();
+                    jugador.setNombreJugador(nombre);
+
+                    if (controlador.actualizarNombre(jugador)) {
+                        consola.mensaje("Nombre actualizado correctamente.");
+                    } else {
+                        jugador.setNombreJugador(nombreAnterior);
+                        consola.errorCaja("No se pudo actualizar el nombre.");
+                    }   
                     break;
             }
         }
