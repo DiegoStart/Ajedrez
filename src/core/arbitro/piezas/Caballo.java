@@ -1,4 +1,4 @@
-package core.piezas;
+package core.arbitro.piezas;
 
 public class Caballo extends Pieza {
     public Caballo(int fila, int columna, boolean esBlanca) {

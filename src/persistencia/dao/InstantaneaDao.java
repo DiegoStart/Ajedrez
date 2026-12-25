@@ -52,6 +52,35 @@ public class InstantaneaDao {
         }
     }
 
+    public boolean registrar(Connection conn, Instantanea instantanea) {
+        sql = "INSERT INTO ajedrez.instantanea(id_partida, estado_actual, turno_actual, tiempo_blancas, tiempo_negras, ultimo_movimiento, contador_movimientos, cincuenta_movimientos) VALUES (?, ?, ?, ?, ?, ?, ?, ?)";
+        if (conn == null) {
+            return false;
+        }
+
+        try (PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setInt(1, instantanea.getPartida().getIdPartida());
+            pstmt.setString(2, instantanea.getEstadoActual());
+            pstmt.setBoolean(3, instantanea.getTurnoActual());
+            pstmt.setInt(4, instantanea.getTiempoBlancas());
+            pstmt.setInt(5, instantanea.getTiempoNegras());
+            pstmt.setString(6, Arrays.toString(instantanea.getUltimoMovimiento()));
+            pstmt.setInt(7, instantanea.getContadorMovimientos());
+            pstmt.setInt(8, instantanea.getCincuentaMovimientos());
+            if (pstmt.executeUpdate() > 0) {
+                try (ResultSet rs = pstmt.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        instantanea.setIdInstantanea(rs.getInt(1));
+                        return true;
+                    }
+                }
+            }
+            return false;
+        } catch (SQLException e) {
+            return false;
+        }
+    }
+
     public boolean eliminar(int idInstantanea) {
         sql = "DELETE FROM ajedrez.instantanea WHERE id_instantanea = ?";
         Connection conn = conexion.establecerConexion();

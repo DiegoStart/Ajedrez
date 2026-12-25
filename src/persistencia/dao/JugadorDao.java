@@ -195,6 +195,78 @@ public class JugadorDao {
         return null;
     }
 
+    public Jugador buscarPorTipo(String tipo) {
+        sql = "SELECT id_jugador, id_usuario, nombre_jugador, tipo, elo, victorias, derrotas, tablas, rendiciones, abandonos, fecha_creacion FROM ajedrez.jugador WHERE tipo = ? ORDER BY fecha_creacion";
+        Connection conn = conexion.establecerConexion();
+        if (conn == null) {
+            return null;
+        }
+
+        try (conn; PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, tipo);
+            ResultSet rs = pstmt.executeQuery();
+            if (rs.next()) {
+                Jugador jugador = new Jugador();
+                jugador.setIdJugador(rs.getInt("id_jugador"));
+                int idUsuarioCol = rs.getInt("id_usuario");
+                if (!rs.wasNull()) {
+                    jugador.setUsuario(usuarioDao.buscar(idUsuarioCol));
+                }
+                jugador.setNombreJugador(rs.getString("nombre_jugador"));
+                jugador.setTipo(rs.getString("tipo"));
+                jugador.setElo(rs.getInt("elo"));
+                jugador.setVictorias(rs.getInt("victorias"));
+                jugador.setDerrotas(rs.getInt("derrotas"));
+                jugador.setTablas(rs.getInt("tablas"));
+                jugador.setRendiciones(rs.getInt("rendiciones"));
+                jugador.setAbandonos(rs.getInt("abandonos"));
+                jugador.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+                return jugador;
+            }
+        } catch (SQLException e) {
+            return null;
+        }
+        return null;
+    }
+    
+    public List<Jugador> buscarTodosPorTipo(String tipo) {
+        List<Jugador> jugadores = new ArrayList<>();
+        sql = "SELECT id_jugador, id_usuario, nombre_jugador, tipo, elo, victorias, derrotas, tablas, rendiciones, abandonos, fecha_creacion FROM ajedrez.jugador WHERE tipo = ? ORDER BY id_jugador";
+        Connection conn = conexion.establecerConexion();
+        if (conn == null) {
+            return jugadores;
+        }
+
+        try (conn; PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setString(1, tipo);
+            try (ResultSet rs = pstmt.executeQuery()) {
+                while (rs.next()) {
+                    Jugador jugador = new Jugador();
+                    jugador.setIdJugador(rs.getInt("id_jugador"));
+                    int idUsuario = rs.getInt("id_usuario");
+                    if (!rs.wasNull()) {
+                        jugador.setUsuario(usuarioDao.buscar(idUsuario));
+                    }
+
+                    jugador.setNombreJugador(rs.getString("nombre_jugador"));
+                    jugador.setTipo(rs.getString("tipo"));
+                    jugador.setElo(rs.getInt("elo"));
+                    jugador.setVictorias(rs.getInt("victorias"));
+                    jugador.setDerrotas(rs.getInt("derrotas"));
+                    jugador.setTablas(rs.getInt("tablas"));
+                    jugador.setRendiciones(rs.getInt("rendiciones"));
+                    jugador.setAbandonos(rs.getInt("abandonos"));
+                    jugador.setFechaCreacion(rs.getTimestamp("fecha_creacion").toLocalDateTime());
+
+                    jugadores.add(jugador);
+                }
+            }
+        } catch (SQLException e) {
+            return jugadores;
+        }
+        return jugadores;
+    }
+
     public boolean actualizarElo(int idJugador, int elo) {
         sql = "UPDATE ajedrez.jugador SET elo = ? WHERE id_jugador = ?";
         Connection conn = conexion.establecerConexion();

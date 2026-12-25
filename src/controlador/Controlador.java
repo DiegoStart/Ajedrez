@@ -4,6 +4,7 @@ import java.util.List;
 
 import modelo.*;
 import persistencia.dao.*;
+import persistencia.servicio.Transaccion;
 
 public class Controlador {
     private InstantaneaDao instantaneaDao;
@@ -12,6 +13,7 @@ public class Controlador {
     private ParticipacionDao participacionDao;
     private PartidaDao partidaDao;
     private UsuarioDao usuarioDao;
+    private Transaccion transaccion;
 
     public Controlador() {
         instantaneaDao = new InstantaneaDao();
@@ -20,6 +22,7 @@ public class Controlador {
         participacionDao = new ParticipacionDao();
         partidaDao = new PartidaDao();
         usuarioDao = new UsuarioDao();
+        transaccion = new Transaccion(partidaDao, participacionDao, instantaneaDao);
     }
 
     public boolean registrarInstantanea(Instantanea instantanea) {
@@ -154,6 +157,14 @@ public class Controlador {
         return jugadorDao.buscarPorUsuario(idUsuario);
     }
 
+    public Jugador buscarPorTipoJugador(String tipo) {
+        return jugadorDao.buscarPorTipo(tipo);
+    }
+    
+    public List<Jugador> buscarTodosPorTipoJugador(String tipo) {
+        return jugadorDao.buscarTodosPorTipo(tipo);
+    }
+
     public boolean actualizarElo(int idJugador, int elo) {
         return jugadorDao.actualizarElo(idJugador, elo);
     }
@@ -222,8 +233,8 @@ public class Controlador {
         return partidaDao.finalizarPartida(partida);
     }
 
-    public boolean actualizarEstadoPartida(int idPartida, String estado) {
-        return partidaDao.actualizarEstado(idPartida, estado);
+    public boolean actualizarEstadoPartida(Partida partida, String estado) {
+        return partidaDao.actualizarEstado(partida.getIdPartida(), estado);
     }
 
     public List<Partida> buscarPartidasEnCurso() {
@@ -256,6 +267,10 @@ public class Controlador {
 
     public boolean actualizarUltimoAccesoUsuario(int idUsuario) {
         return usuarioDao.actualizarUltimoAcceso(idUsuario);
+    }
+    //Metodos de Transaccion
+    public boolean registroTransaccion(Partida partida, Participacion blancas, Participacion negras, Instantanea instantanea) {
+        return transaccion.registro(partida, blancas, negras, instantanea);
     }
     //Eliminar Todo
     public void eliminarTodo() {

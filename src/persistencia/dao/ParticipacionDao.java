@@ -42,6 +42,24 @@ public class ParticipacionDao {
         }
     }
 
+    public boolean registrar(Connection conn, Participacion participacion) {
+        sql = "INSERT INTO ajedrez.participacion(id_partida, id_jugador, color, resultado_individual, tiempo_restante) VALUES (?, ?, ?, ?, ?)";
+        if (conn == null) {
+            return false;
+        }
+
+        try (PreparedStatement pstmt = conn.prepareStatement(sql)) {
+            pstmt.setInt(1, participacion.getPartida().getIdPartida());
+            pstmt.setInt(2, participacion.getJugador().getIdJugador());
+            pstmt.setBoolean(3, participacion.getColor());
+            pstmt.setString(4, participacion.getResultadoIndividual());
+            pstmt.setInt(5, participacion.getTiempoRestante());
+            return pstmt.executeUpdate() > 0;
+        } catch (SQLException e) {
+            return false;
+        }
+    }
+
     public boolean eliminar(int idParticipacion) {
         sql = "DELETE FROM ajedrez.participacion WHERE id_participacion = ?";
         Connection conn = conexion.establecerConexion();

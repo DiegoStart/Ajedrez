@@ -1,9 +1,9 @@
-package core;
+package core.arbitro;
 
 import java.time.format.DateTimeFormatter;
 import java.util.List;
 
-import core.piezas.*;
+import core.arbitro.piezas.*;
 import modelo.*;
 
 public class Generador {

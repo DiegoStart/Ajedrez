@@ -1,13 +1,16 @@
-package core.piezas;
+package core.arbitro.piezas;
 
-public class Alfil extends Pieza {
-    public Alfil(int fila, int columna, boolean esBlanca) {
-        super("Alfil", fila, columna, esBlanca);
+public class Reina extends Pieza {
+    public Reina(int fila, int columna, boolean esBlanca) {
+        super("Reina", fila, columna, esBlanca);
     }
 
     @Override
     public boolean controla(int filaDestino, int colDestino) {
-        return Math.abs(filaDestino - fila) == Math.abs(colDestino - columna);
+        boolean Fila = filaDestino == fila;
+        boolean Columna = colDestino == columna;
+        boolean Diagonal = Math.abs(filaDestino - fila) == Math.abs(colDestino - columna);
+        return Fila || Columna || Diagonal;
     }
 
     @Override

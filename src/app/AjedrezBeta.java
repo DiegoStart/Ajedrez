@@ -1,6 +1,6 @@
 package app;
 
-import gui.*;
+import vista.grafica.Interfaz;
 
 public class AjedrezBeta {
     public static void main(String [] args) {

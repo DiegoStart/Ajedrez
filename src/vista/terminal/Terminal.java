@@ -1,12 +1,12 @@
-package consola;
+package vista.terminal;
 
 import java.util.List;
 
-import core.Tablero;
-import core.piezas.*;
+import core.arbitro.Tablero;
+import core.arbitro.piezas.*;
 import modelo.*;
 
-public class Consola {
+public class Terminal {
     public String RESET;
     //Estilos
     public String NEGRITA;
@@ -20,7 +20,7 @@ public class Consola {
     public String negras;
     private Tablero tablero;
 
-    public Consola() {
+    public Terminal() {
         RESET = "\u001B[0m";
         NEGRITA = "\u001B[1m";
         rojo = "\u001B[38;2;255;30;86m";
@@ -210,11 +210,11 @@ public class Consola {
     }
 
     public void menuJugador() {
-        mensaje(rojo + "┌─ " + amarillo + "MENÚ DE PAUSA" + rojo + " ──────────┐");
-        mensaje(rojo + "│ " + blanco + " [ 1 ]  Guardar y salir  " + rojo + "│");
-        mensaje(rojo + "│ " + blanco + " [ 2 ]  Reiniciar        " + rojo + "│");
-        mensaje(rojo + "│ " + blanco + " [ 3 ]  Regresar         " + rojo + "│");
-        mensaje(rojo + "└──────────────────────────┘" + RESET);
+        mensaje(rojo + "┌─ " + amarillo + "MENÚ DE PARTIDA" + rojo + " ──────────┐");
+        mensaje(rojo + "│ " + blanco + " [ 1 ]  Continuar          " + rojo + "│");
+        mensaje(rojo + "│ " + blanco + " [ 2 ]  Guardar y salir    " + rojo + "│");
+        mensaje(rojo + "│ " + blanco + " [ 3 ]  Rendirse           " + rojo + "│");
+        mensaje(rojo + "└────────────────────────────┘" + RESET);
     }
 
     public void menuContrincantes(Jugador blanca, Jugador negra) {

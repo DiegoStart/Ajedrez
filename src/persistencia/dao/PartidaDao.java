@@ -48,6 +48,33 @@ public class PartidaDao {
         return false;
     }
 
+    public boolean registrar(Connection conn, Partida partida) {
+        sql = "INSERT INTO ajedrez.partida(estado, resultado, causa_finalizacion, tipo_partida, tiempo_control, duracion) VALUES (?, ?, ?, ?, ?, ?)";
+        if (conn == null) {
+            return false;
+        }
+
+        try (PreparedStatement pstmt = conn.prepareStatement(sql, Statement.RETURN_GENERATED_KEYS)) {
+            pstmt.setString(1, partida.getEstado());
+            pstmt.setString(2, partida.getResultado());
+            pstmt.setString(3, partida.getCausaFinalizacion());
+            pstmt.setString(4, partida.getTipoPartida());
+            pstmt.setString(5, partida.getTiempoControl());
+            pstmt.setInt(6, partida.getDuracion());
+            if (pstmt.executeUpdate() > 0) {
+                try (ResultSet rs = pstmt.getGeneratedKeys()) {
+                    if (rs.next()) {
+                        partida.setIdPartida(rs.getInt(1));
+                        return true;
+                    }
+                }
+            }
+        } catch (SQLException e) {
+            return false;
+        }
+        return false;
+    }
+
     public boolean eliminar(int idPartida) {
         sql = "DELETE FROM ajedrez.partida WHERE id_partida = ?";
         Connection conn = conexion.establecerConexion();

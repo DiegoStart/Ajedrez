@@ -1,4 +1,4 @@
-package core.piezas;
+package core.arbitro.piezas;
 
 public abstract class Pieza {
     protected String nombre;

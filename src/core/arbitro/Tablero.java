@@ -1,10 +1,10 @@
-package core;
+package core.arbitro;
 
 import java.util.ArrayList;
 import java.util.HashMap;
 import java.util.List;
 
-import core.piezas.*;
+import core.arbitro.piezas.*;
 import modelo.Movimiento;
 
 public class Tablero {

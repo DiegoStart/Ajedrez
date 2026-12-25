@@ -1,4 +1,4 @@
-package gui;
+package vista.grafica;
 
 import javax.swing.JFrame;
 import javax.swing.JLabel;

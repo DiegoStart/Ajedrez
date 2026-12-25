@@ -1,12 +1,14 @@
-package core;
+package core.mesa;
 
 public class Temporizador extends Thread {
     private volatile int segundos;
     private volatile boolean pausado;
     private volatile boolean activo;
+    private int incremento;
 
-    public Temporizador(int segundos) {
+    public Temporizador(int segundos, int incremento) {
         this.segundos = segundos;
+        this.incremento = incremento;
         pausado = true;
         activo = true;
     }
@@ -19,8 +21,16 @@ public class Temporizador extends Thread {
         return segundos;
     }
 
+    public int getIncremento() {
+        return incremento;
+    }
+
     public boolean tiempoAgotado() {
         return segundos <= 0;
+    }
+
+    public void aumentar() {
+        this.segundos += incremento;
     }
 
     public void pausar() {
